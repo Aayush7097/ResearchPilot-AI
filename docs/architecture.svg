@@ -1,126 +1,146 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title description">
   <title id="title">ResearchPilot AI architecture</title>
-  <desc id="description">User goals are planned by Groq, executed by LangGraph tools, evaluated with bounded retries, and rendered as Markdown and JSON reports.</desc>
+  <desc id="description">A LangGraph workflow plans tasks with Groq, stores execution state, dispatches tasks independently to web search, web reader, or calculator, evaluates results with bounded retries, and sends terminal state to structured report generation.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
       <path d="M0,0 L10,4 L0,8 Z" fill="#334155"/>
+    </marker>
+    <marker id="dataArrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/>
     </marker>
     <marker id="retryArrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
       <path d="M0,0 L10,4 L0,8 Z" fill="#b45309"/>
     </marker>
     <style>
-      text { font-family: Segoe UI, Arial, sans-serif; fill: #172033; }
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #172033; }
       .title { font-size: 34px; font-weight: 700; }
       .subtitle { font-size: 18px; fill: #475569; }
       .group { fill: #f8fafc; stroke: #94a3b8; stroke-width: 2; }
-      .node { fill: #ffffff; stroke: #2563eb; stroke-width: 2.5; rx: 14; }
-      .tool { fill: #eff6ff; stroke: #3b82f6; stroke-width: 2; rx: 14; }
-      .report { fill: #f0fdf4; stroke: #16a34a; stroke-width: 2.5; rx: 14; }
-      .llm { fill: #faf5ff; stroke: #9333ea; stroke-width: 2; rx: 14; }
+      .node { fill: #ffffff; stroke: #2563eb; stroke-width: 2.5; }
+      .tool { fill: #eff6ff; stroke: #3b82f6; stroke-width: 2; }
+      .report { fill: #f0fdf4; stroke: #16a34a; stroke-width: 2.5; }
+      .llm { fill: #faf5ff; stroke: #9333ea; stroke-width: 2; }
       .label { font-size: 20px; font-weight: 650; text-anchor: middle; }
       .small { font-size: 15px; fill: #475569; text-anchor: middle; }
-      .edge { fill: none; stroke: #334155; stroke-width: 3; marker-end: url(#arrow); }
-      .data { fill: none; stroke: #64748b; stroke-width: 2.5; stroke-dasharray: 8 6; marker-end: url(#arrow); }
-      .retry { fill: none; stroke: #b45309; stroke-width: 3; marker-end: url(#retryArrow); }
-      .edgeLabel { font-size: 15px; fill: #334155; }
-      .retryLabel { font-size: 15px; fill: #92400e; font-weight: 650; }
+      .groupTitle { font-size: 20px; font-weight: 700; fill: #334155; }
+      .edge { fill: none; stroke: #334155; stroke-width: 3; marker-end: url(#arrow); stroke-linecap: round; stroke-linejoin: round; }
+      .data { fill: none; stroke: #64748b; stroke-width: 2.5; stroke-dasharray: 8 6; marker-end: url(#dataArrow); stroke-linecap: round; stroke-linejoin: round; }
+      .bus { fill: none; stroke: #64748b; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      .retry { fill: none; stroke: #b45309; stroke-width: 3; marker-end: url(#retryArrow); stroke-linecap: round; stroke-linejoin: round; }
+      .edgeLabel { font-size: 14px; fill: #334155; }
+      .retryLabel { font-size: 14px; fill: #92400e; font-weight: 650; }
+      .labelPlate { fill: #ffffff; opacity: .96; }
     </style>
   </defs>
 
-  <text x="48" y="50" class="title">ResearchPilot AI</text>
-  <text x="48" y="80" class="subtitle">Dynamic research planning, bounded tool execution, evaluation, and structured reporting</text>
+  <rect x="0" y="0" width="1600" height="1120" fill="#ffffff"/>
 
-  <rect x="40" y="180" width="190" height="94" class="node"/>
-  <text x="135" y="220" class="label">User goal</text>
-  <text x="135" y="248" class="small">Natural language</text>
+  <text x="55" y="58" class="title">ResearchPilot AI</text>
+  <text x="55" y="88" class="subtitle">Dynamic research planning, bounded tool execution, evaluation, and structured reporting</text>
 
-  <rect x="300" y="180" width="190" height="94" class="node"/>
-  <text x="395" y="220" class="label">CLI</text>
-  <text x="395" y="248" class="small">app.py</text>
+  <!-- User input and CLI -->
+  <rect x="55" y="175" width="190" height="100" rx="14" class="node"/>
+  <text x="150" y="216" class="label">User goal</text>
+  <text x="150" y="246" class="small">Natural language</text>
+  <rect x="285" y="175" width="165" height="100" rx="14" class="node"/>
+  <text x="367.5" y="216" class="label">CLI</text>
+  <text x="367.5" y="246" class="small">app.py</text>
+  <path d="M245 225 H285" class="edge"/>
 
-  <path d="M230 227 H300" class="edge"/>
-  <text x="250" y="210" class="edgeLabel">input</text>
+  <!-- LangGraph orchestration boundary -->
+  <rect x="475" y="120" width="1070" height="720" rx="22" class="group"/>
+  <text x="505" y="157" class="groupTitle">LangGraph workflow</text>
 
-  <rect x="530" y="125" width="1220" height="520" class="group" rx="22"/>
-  <text x="560" y="160" class="label" text-anchor="start">LangGraph workflow</text>
+  <rect x="510" y="185" width="250" height="100" rx="14" class="llm"/>
+  <text x="635" y="225" class="label">Groq planner</text>
+  <text x="635" y="254" class="small">Validated, dynamic task plan</text>
 
-  <rect x="570" y="205" width="250" height="105" class="llm"/>
-  <text x="695" y="246" class="label">Groq planner</text>
-  <text x="695" y="275" class="small">Validated task plan</text>
+  <rect x="895" y="175" width="330" height="125" rx="14" class="node"/>
+  <text x="1060" y="216" class="label">Shared agent state</text>
+  <text x="1060" y="246" class="small">Goal · plan · dependencies · task status</text>
+  <text x="1060" y="272" class="small">results · history · retries · final report</text>
 
-  <rect x="900" y="190" width="280" height="135" class="node"/>
-  <text x="1040" y="235" class="label">Shared agent state</text>
-  <text x="1040" y="264" class="small">Goal • plan • dependencies</text>
-  <text x="1040" y="289" class="small">results • retries • status</text>
+  <rect x="895" y="335" width="330" height="90" rx="14" class="node"/>
+  <text x="1060" y="372" class="label">Task executor</text>
+  <text x="1060" y="400" class="small">Selects the task's required_tool</text>
 
-  <rect x="1260" y="205" width="260" height="105" class="node"/>
-  <text x="1390" y="246" class="label">Task executor</text>
-  <text x="1390" y="275" class="small">Selects required_tool</text>
+  <path d="M450 225 H510" class="edge"/>
+  <text x="480" y="211" class="edgeLabel">goal</text>
+  <path d="M760 235 H895" class="edge"/>
+  <text x="827" y="220" class="edgeLabel" text-anchor="middle">plan</text>
+  <path d="M1060 300 V335" class="edge"/>
+  <text x="1080" y="324" class="edgeLabel">ready task</text>
 
-  <path d="M490 227 H570" class="edge"/>
-  <path d="M820 257 H900" class="edge"/>
-  <text x="832" y="240" class="edgeLabel">plan</text>
-  <path d="M1180 240 H1260" class="edge"/>
-  <text x="1188" y="222" class="edgeLabel">next task</text>
-  <path d="M900 295 C850 345 1200 345 1260 295" class="data"/>
-  <text x="1030" y="347" class="edgeLabel">dependencies and prior results</text>
-  <path d="M1260 315 C1200 365 1030 365 980 325" class="data"/>
-  <text x="1110" y="382" class="edgeLabel">execution updates</text>
+  <!-- Independent tool dispatch fan-out -->
+  <path d="M1060 425 V458" class="bus"/>
+  <path d="M625 458 H1295" class="bus"/>
+  <path d="M625 458 V500" class="edge"/>
+  <path d="M960 458 V500" class="edge"/>
+  <path d="M1295 458 V500" class="edge"/>
 
-  <rect x="590" y="430" width="245" height="100" class="tool"/>
-  <text x="712" y="470" class="label">Web search</text>
-  <text x="712" y="500" class="small">Tavily API</text>
+  <rect x="500" y="500" width="250" height="100" rx="14" class="tool"/>
+  <text x="625" y="540" class="label">Web Search</text>
+  <text x="625" y="570" class="small">Tavily API</text>
 
-  <rect x="900" y="430" width="245" height="100" class="tool"/>
-  <text x="1022" y="470" class="label">Web reader</text>
-  <text x="1022" y="500" class="small">Requests + BeautifulSoup</text>
+  <rect x="835" y="500" width="250" height="100" rx="14" class="tool"/>
+  <text x="960" y="540" class="label">Web Reader</text>
+  <text x="960" y="570" class="small">Requests + BeautifulSoup</text>
 
-  <rect x="1210" y="430" width="245" height="100" class="tool"/>
-  <text x="1332" y="470" class="label">Calculator</text>
-  <text x="1332" y="500" class="small">Restricted arithmetic AST</text>
+  <rect x="1170" y="500" width="250" height="100" rx="14" class="tool"/>
+  <text x="1295" y="540" class="label">Calculator</text>
+  <text x="1295" y="570" class="small">Restricted arithmetic AST</text>
 
-  <rect x="1480" y="430" width="230" height="100" class="node"/>
-  <text x="1595" y="470" class="label">Evaluator</text>
-  <text x="1595" y="500" class="small">Validate result and status</text>
+  <rect x="895" y="690" width="330" height="100" rx="14" class="node"/>
+  <text x="1060" y="730" class="label">Evaluator</text>
+  <text x="1060" y="760" class="small">Validate result, usefulness, and status</text>
 
-  <path d="M1350 310 C1320 360 740 360 712 430" class="edge"/>
-  <path d="M1390 310 V390 H1022 V430" class="edge"/>
-  <path d="M1430 310 C1460 355 1340 370 1332 430" class="edge"/>
-  <text x="1140" y="405" class="edgeLabel">selected tool and validated input</text>
+  <!-- Independent tool results converge on the evaluator -->
+  <path d="M625 600 V650 H895 V735" class="data"/>
+  <path d="M960 600 V690" class="data"/>
+  <path d="M1295 600 V650 H1225 V735" class="data"/>
+  <rect x="685" y="628" width="116" height="24" rx="5" class="labelPlate"/>
+  <text x="743" y="645" class="edgeLabel" text-anchor="middle">tool result</text>
+  <rect x="902" y="636" width="116" height="24" rx="5" class="labelPlate"/>
+  <text x="960" y="653" class="edgeLabel" text-anchor="middle">tool result</text>
+  <rect x="1125" y="628" width="116" height="24" rx="5" class="labelPlate"/>
+  <text x="1183" y="645" class="edgeLabel" text-anchor="middle">tool result</text>
 
-  <path d="M835 480 H900" class="data"/>
-  <path d="M1145 480 H1210" class="data"/>
-  <path d="M1455 480 H1480" class="edge"/>
-  <text x="1460" y="460" class="edgeLabel">result</text>
+  <!-- Evaluator updates state and routes bounded retries back to executor -->
+  <path d="M1225 740 H1495 V238 H1225" class="data"/>
+  <rect x="1365" y="470" width="128" height="42" rx="5" class="labelPlate"/>
+  <text x="1429" y="487" class="edgeLabel" text-anchor="middle">execution state</text>
+  <text x="1429" y="504" class="edgeLabel" text-anchor="middle">update</text>
 
-  <path d="M1595 430 C1620 365 1410 345 1390 310" class="retry"/>
-  <text x="1465" y="365" class="retryLabel">transient failure: bounded retry</text>
-  <path d="M1595 530 V590 H1040 V325" class="edge"/>
-  <text x="1250" y="582" class="edgeLabel">complete • fail • block • step limit</text>
+  <path d="M895 740 H490 V380 H895" class="retry"/>
+  <rect x="510" y="310" width="220" height="44" rx="5" class="labelPlate"/>
+  <text x="620" y="328" class="retryLabel" text-anchor="middle">Retry within configured</text>
+  <text x="620" y="346" class="retryLabel" text-anchor="middle">limit; otherwise continue</text>
 
-  <rect x="510" y="745" width="340" height="115" class="report"/>
-  <text x="680" y="787" class="label">Report generator</text>
-  <text x="680" y="818" class="small">Validate status, sources, citations</text>
-  <text x="680" y="840" class="small">Redact credentials</text>
+  <!-- Terminal state leaves the workflow for report generation -->
+  <path d="M1060 790 V870 H635 V915" class="edge"/>
+  <rect x="716" y="850" width="178" height="25" rx="5" class="labelPlate"/>
+  <text x="805" y="868" class="edgeLabel" text-anchor="middle">terminal execution state</text>
 
-  <rect x="940" y="745" width="300" height="115" class="llm"/>
-  <text x="1090" y="787" class="label">Groq report analysis</text>
-  <text x="1090" y="818" class="small">Successful tool evidence</text>
-  <text x="1090" y="840" class="small">Facts and interpretations</text>
+  <!-- Structured report path -->
+  <rect x="490" y="915" width="290" height="105" rx="14" class="report"/>
+  <text x="635" y="955" class="label">Report Generator</text>
+  <text x="635" y="985" class="small">Validate sources, status, citations</text>
+  <text x="635" y="1007" class="small">Redact credentials</text>
 
-  <rect x="1370" y="710" width="320" height="75" class="report"/>
-  <text x="1530" y="755" class="label">Markdown report</text>
-  <rect x="1370" y="815" width="320" height="75" class="report"/>
-  <text x="1530" y="860" class="label">JSON report</text>
+  <rect x="875" y="915" width="290" height="105" rx="14" class="llm"/>
+  <text x="1020" y="955" class="label">Groq Report Analysis</text>
+  <text x="1020" y="985" class="small">Successful tool evidence</text>
+  <text x="1020" y="1007" class="small">Facts and interpretations</text>
+  <path d="M780 968 H875" class="edge"/>
 
-  <path d="M1040 325 V690 H680 V745" class="edge"/>
-  <text x="720" y="680" class="edgeLabel">terminal execution state</text>
-  <path d="M850 802 H940" class="edge"/>
-  <path d="M940 845 C910 900 875 900 850 845" class="data"/>
-  <text x="864" y="925" class="edgeLabel">structured analysis</text>
-  <path d="M1240 785 H1370" class="edge"/>
-  <path d="M1240 825 H1310 V852 H1370" class="edge"/>
-  <text x="1270" y="770" class="edgeLabel">save in outputs/reports/</text>
+  <rect x="1275" y="885" width="270" height="75" rx="14" class="report"/>
+  <text x="1410" y="930" class="label">Markdown report</text>
+  <rect x="1275" y="985" width="270" height="75" rx="14" class="report"/>
+  <text x="1410" y="1030" class="label">JSON report</text>
+  <path d="M1165 968 H1215 V922 H1275" class="edge"/>
+  <path d="M1215 968 V1022 H1275" class="edge"/>
+  <rect x="1167" y="845" width="176" height="25" rx="5" class="labelPlate"/>
+  <text x="1255" y="863" class="edgeLabel" text-anchor="middle">save to outputs/reports/</text>
 
-  <text x="48" y="960" class="small" text-anchor="start">Blue: workflow and tools • Purple: Groq LLM • Green: final report outputs • Amber: retry path</text>
+  <text x="55" y="1090" class="small" text-anchor="start" style="text-anchor: start">Blue: workflow and tools · Purple: Groq LLM · Green: reports · Amber: bounded retry</text>
 </svg>
